@@ -1,0 +1,453 @@
+{
+  "winner": "xgboost",
+  "explainer": "XGBClassifier",
+  "unit": "log-odds",
+  "base_value": -1.2706834077835083,
+  "shap_sample": 1000,
+  "global_shap": [
+    {
+      "feature": "pay_status_1",
+      "mean_abs_shap": 0.3208265006542206,
+      "mean_shap": -0.09694311022758484,
+      "rank": 1
+    },
+    {
+      "feature": "months_delayed",
+      "mean_abs_shap": 0.2659268379211426,
+      "mean_shap": -0.04508281126618385,
+      "rank": 2
+    },
+    {
+      "feature": "max_delay",
+      "mean_abs_shap": 0.1874234974384308,
+      "mean_shap": -0.03303389623761177,
+      "rank": 3
+    },
+    {
+      "feature": "log_bill_1",
+      "mean_abs_shap": 0.1238362193107605,
+      "mean_shap": -0.015953190624713898,
+      "rank": 4
+    },
+    {
+      "feature": "log_credit_limit",
+      "mean_abs_shap": 0.08491884171962738,
+      "mean_shap": -0.013573970645666122,
+      "rank": 5
+    },
+    {
+      "feature": "log_pay_1",
+      "mean_abs_shap": 0.07862427830696106,
+      "mean_shap": -0.011471922509372234,
+      "rank": 6
+    },
+    {
+      "feature": "log_pay_2",
+      "mean_abs_shap": 0.0763317197561264,
+      "mean_shap": -0.010437226854264736,
+      "rank": 7
+    },
+    {
+      "feature": "log_pay_3",
+      "mean_abs_shap": 0.06759561598300934,
+      "mean_shap": -0.006588228512555361,
+      "rank": 8
+    },
+    {
+      "feature": "util_max",
+      "mean_abs_shap": 0.0639638751745224,
+      "mean_shap": -0.015714935958385468,
+      "rank": 9
+    },
+    {
+      "feature": "log_pay_4",
+      "mean_abs_shap": 0.06136690452694893,
+      "mean_shap": -0.007402874529361725,
+      "rank": 10
+    },
+    {
+      "feature": "log_pay_6",
+      "mean_abs_shap": 0.05930222198367119,
+      "mean_shap": -0.009524505585432053,
+      "rank": 11
+    },
+    {
+      "feature": "pay_ratio_mean",
+      "mean_abs_shap": 0.05437646806240082,
+      "mean_shap": -0.007904790341854095,
+      "rank": 12
+    },
+    {
+      "feature": "util_latest",
+      "mean_abs_shap": 0.050572846084833145,
+      "mean_shap": -0.010387228801846504,
+      "rank": 13
+    },
+    {
+      "feature": "util_mean",
+      "mean_abs_shap": 0.046057600528001785,
+      "mean_shap": -0.008083406835794449,
+      "rank": 14
+    },
+    {
+      "feature": "util_trend",
+      "mean_abs_shap": 0.044457126408815384,
+      "mean_shap": -0.006501983385533094,
+      "rank": 15
+    },
+    {
+      "feature": "marriage = single",
+      "mean_abs_shap": 0.033443085849285126,
+      "mean_shap": -0.0013564721448346972,
+      "rank": 16
+    },
+    {
+      "feature": "pay_ratio_latest",
+      "mean_abs_shap": 0.031219668686389923,
+      "mean_shap": -0.008673015050590038,
+      "rank": 17
+    },
+    {
+      "feature": "paid_to_billed",
+      "mean_abs_shap": 0.024251900613307953,
+      "mean_shap": -0.008960274048149586,
+      "rank": 18
+    },
+    {
+      "feature": "months_paid_full",
+      "mean_abs_shap": 0.024175774306058884,
+      "mean_shap": -0.003348050406202674,
+      "rank": 19
+    },
+    {
+      "feature": "marriage = married",
+      "mean_abs_shap": 0.0229178573936224,
+      "mean_shap": -0.0005766497924923897,
+      "rank": 20
+    },
+    {
+      "feature": "sex = female",
+      "mean_abs_shap": 0.019105883315205574,
+      "mean_shap": -0.0009189492557197809,
+      "rank": 21
+    },
+    {
+      "feature": "delay_trend",
+      "mean_abs_shap": 0.018316617235541344,
+      "mean_shap": -0.005600553005933762,
+      "rank": 22
+    },
+    {
+      "feature": "log_pay_5",
+      "mean_abs_shap": 0.017425531521439552,
+      "mean_shap": -0.004214169457554817,
+      "rank": 23
+    },
+    {
+      "feature": "pay_status_2",
+      "mean_abs_shap": 0.016371900215744972,
+      "mean_shap": -0.004498899914324284,
+      "rank": 24
+    },
+    {
+      "feature": "bill_growth",
+      "mean_abs_shap": 0.012788099236786366,
+      "mean_shap": -0.00024202847271226346,
+      "rank": 25
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "pay_status_1",
+      "importance_mean": 0.06373629128943861,
+      "importance_std": 0.005849444321806796
+    },
+    {
+      "feature": "credit_limit",
+      "importance_mean": 0.02266779540906245,
+      "importance_std": 0.0051906571215932645
+    },
+    {
+      "feature": "bill_amt_1",
+      "importance_mean": 0.018583670229507354,
+      "importance_std": 0.0019093030018308406
+    },
+    {
+      "feature": "pay_status_3",
+      "importance_mean": 0.006862454645208249,
+      "importance_std": 0.0016996400092845073
+    },
+    {
+      "feature": "pay_status_2",
+      "importance_mean": 0.00647051798322853,
+      "importance_std": 0.0021505463378069392
+    },
+    {
+      "feature": "bill_amt_2",
+      "importance_mean": 0.006186858772815973,
+      "importance_std": 0.0015958556924062475
+    },
+    {
+      "feature": "pay_status_5",
+      "importance_mean": 0.005825208125625614,
+      "importance_std": 0.0016977372918734997
+    },
+    {
+      "feature": "pay_status_4",
+      "importance_mean": 0.005484473963594772,
+      "importance_std": 0.001725753771992553
+    },
+    {
+      "feature": "pay_status_6",
+      "importance_mean": 0.004116192724626222,
+      "importance_std": 0.0016753628247015062
+    },
+    {
+      "feature": "bill_amt_6",
+      "importance_mean": 0.0036193437238337457,
+      "importance_std": 0.001032854068732661
+    },
+    {
+      "feature": "bill_amt_3",
+      "importance_mean": 0.0035040061337427318,
+      "importance_std": 0.001411184324739013
+    },
+    {
+      "feature": "pay_amt_2",
+      "importance_mean": 0.0030826412308130324,
+      "importance_std": 0.0014321506035936864
+    },
+    {
+      "feature": "pay_amt_1",
+      "importance_mean": 0.002520469453023999,
+      "importance_std": 0.0030588951816498382
+    },
+    {
+      "feature": "bill_amt_4",
+      "importance_mean": 0.0025034459414431166,
+      "importance_std": 0.0009757289592380844
+    },
+    {
+      "feature": "bill_amt_5",
+      "importance_mean": 0.0021829684385415104,
+      "importance_std": 0.0008174003958620952
+    },
+    {
+      "feature": "pay_amt_3",
+      "importance_mean": 0.002011479653274617,
+      "importance_std": 0.0010383856889304743
+    },
+    {
+      "feature": "sex",
+      "importance_mean": 0.0008381770062505511,
+      "importance_std": 0.000367232079728899
+    },
+    {
+      "feature": "pay_amt_4",
+      "importance_mean": 0.0006096132693653722,
+      "importance_std": 0.0010841601362796911
+    },
+    {
+      "feature": "pay_amt_6",
+      "importance_mean": 0.0006011015135749531,
+      "importance_std": 0.0010843555365671982
+    },
+    {
+      "feature": "marriage",
+      "importance_mean": 0.00036725916844764227,
+      "importance_std": 0.000815491251340747
+    },
+    {
+      "feature": "age",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "education",
+      "importance_mean": -0.00017102690704575707,
+      "importance_std": 9.65157917931372e-05
+    },
+    {
+      "feature": "pay_amt_5",
+      "importance_mean": -0.0003375669970855366,
+      "importance_std": 0.000745327328080281
+    }
+  ],
+  "local_explanations": [
+    {
+      "case": "caught_defaulter",
+      "client_id": 22901,
+      "actual": 1,
+      "credit_limit": 30000.0,
+      "age": 35,
+      "unit": "log-odds",
+      "base_value": -1.2706834077835083,
+      "output": 1.668758749961853,
+      "base_probability": 0.2191402863908738,
+      "probability": 0.8414102601306193,
+      "contributions": [
+        {
+          "feature": "pay_status_1",
+          "value": 1.794,
+          "shap": 1.1729724407196045
+        },
+        {
+          "feature": "months_delayed",
+          "value": 3.331,
+          "shap": 0.6865106821060181
+        },
+        {
+          "feature": "max_delay",
+          "value": 1.231,
+          "shap": 0.36915716528892517
+        },
+        {
+          "feature": "util_trend",
+          "value": -0.656,
+          "shap": 0.09462355822324753
+        },
+        {
+          "feature": "log_credit_limit",
+          "value": -1.433,
+          "shap": 0.07882370799779892
+        },
+        {
+          "feature": "util_mean",
+          "value": 0.801,
+          "shap": 0.06887590885162354
+        },
+        {
+          "feature": "log_pay_3",
+          "value": -1.883,
+          "shap": 0.06509371846914291
+        },
+        {
+          "feature": "pay_ratio_mean",
+          "value": -0.775,
+          "shap": 0.0576435849070549
+        }
+      ],
+      "other_features": 0.3457416296005249
+    },
+    {
+      "case": "missed_defaulter",
+      "client_id": 4531,
+      "actual": 1,
+      "credit_limit": 140000.0,
+      "age": 31,
+      "unit": "log-odds",
+      "base_value": -1.2706834077835083,
+      "output": -3.094859004020691,
+      "base_probability": 0.2191402863908738,
+      "probability": 0.043319814794779955,
+      "contributions": [
+        {
+          "feature": "pay_status_1",
+          "value": -1.772,
+          "shap": -0.2510828971862793
+        },
+        {
+          "feature": "months_delayed",
+          "value": -0.537,
+          "shap": -0.23870611190795898
+        },
+        {
+          "feature": "max_delay",
+          "value": -0.636,
+          "shap": -0.17421825230121613
+        },
+        {
+          "feature": "log_pay_2",
+          "value": 0.935,
+          "shap": -0.17221619188785553
+        },
+        {
+          "feature": "util_max",
+          "value": -0.745,
+          "shap": -0.11668612062931061
+        },
+        {
+          "feature": "log_pay_1",
+          "value": 1.246,
+          "shap": -0.11201880872249603
+        },
+        {
+          "feature": "log_bill_1",
+          "value": 0.196,
+          "shap": -0.10784479230642319
+        },
+        {
+          "feature": "pay_ratio_mean",
+          "value": 1.673,
+          "shap": -0.10237030684947968
+        }
+      ],
+      "other_features": -0.5490320920944214
+    },
+    {
+      "case": "reliable_payer",
+      "client_id": 20576,
+      "actual": 0,
+      "credit_limit": 390000.0,
+      "age": 29,
+      "unit": "log-odds",
+      "base_value": -1.2706834077835083,
+      "output": -3.556536078453064,
+      "base_probability": 0.2191402863908738,
+      "probability": 0.027745711979262434,
+      "contributions": [
+        {
+          "feature": "pay_status_1",
+          "value": 0.011,
+          "shap": -0.2906951904296875
+        },
+        {
+          "feature": "months_delayed",
+          "value": -0.537,
+          "shap": -0.23388028144836426
+        },
+        {
+          "feature": "log_pay_2",
+          "value": 0.986,
+          "shap": -0.19682477414608002
+        },
+        {
+          "feature": "log_bill_1",
+          "value": 0.625,
+          "shap": -0.18137894570827484
+        },
+        {
+          "feature": "max_delay",
+          "value": -0.636,
+          "shap": -0.174958273768425
+        },
+        {
+          "feature": "log_pay_1",
+          "value": 1.155,
+          "shap": -0.16170616447925568
+        },
+        {
+          "feature": "log_credit_limit",
+          "value": 1.287,
+          "shap": -0.1487027257680893
+        },
+        {
+          "feature": "util_max",
+          "value": -0.737,
+          "shap": -0.140418142080307
+        }
+      ],
+      "other_features": -0.7572885751724243
+    }
+  ],
+  "plots": {
+    "shap_beeswarm": "D:\\APEX-ML\\artifacts\\plots\\shap_beeswarm.png",
+    "shap_bar": "D:\\APEX-ML\\artifacts\\plots\\shap_bar.png",
+    "shap_dependence_1": "D:\\APEX-ML\\artifacts\\plots\\shap_dependence_1.png",
+    "shap_dependence_2": "D:\\APEX-ML\\artifacts\\plots\\shap_dependence_2.png",
+    "shap_waterfall_caught_defaulter": "D:\\APEX-ML\\artifacts\\plots\\shap_waterfall_caught_defaulter.png",
+    "shap_waterfall_missed_defaulter": "D:\\APEX-ML\\artifacts\\plots\\shap_waterfall_missed_defaulter.png",
+    "shap_waterfall_reliable_payer": "D:\\APEX-ML\\artifacts\\plots\\shap_waterfall_reliable_payer.png",
+    "permutation_importance": "D:\\APEX-ML\\artifacts\\plots\\permutation_importance.png"
+  }
+}

@@ -1,0 +1,10 @@
+.venv
+logs
+data
+artifacts
+frontend
+notebooks
+docs
+tests
+.git
+*.zip

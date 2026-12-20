@@ -1,0 +1,117 @@
+{
+  "winner": "xgboost",
+  "winner_label": "XGBoost",
+  "best_model_path": "D:\\APEX-ML\\artifacts\\models\\best_model.joblib",
+  "cv_roc_auc": 0.7892818378195998,
+  "threshold": 0.3048287332057953,
+  "threshold_detail": {
+    "threshold": 0.3048287332057953,
+    "oof_f1": 0.5544313284616825,
+    "oof_f1_at_0_5": 0.47639902676399026
+  },
+  "auc_gain_vs_baseline": 0.019735763056355826,
+  "leaderboard": [
+    {
+      "model": "xgboost",
+      "label": "XGBoost",
+      "family": "Gradient boosting",
+      "is_baseline": false,
+      "cv_roc_auc": 0.7892818378195998,
+      "cv_roc_auc_std": 0.007654391775814751,
+      "cv_average_precision": 0.5629187456043145,
+      "cv_f1_at_0_5": 0.47630949438395087,
+      "cv_brier": 0.13295576886910176,
+      "train_roc_auc": 0.8135721802030302,
+      "best_params": {
+        "model__colsample_bytree": 0.6460723242676091,
+        "model__learning_rate": 0.026969628335735185,
+        "model__max_depth": 4,
+        "model__min_child_weight": 12,
+        "model__n_estimators": 254,
+        "model__reg_lambda": 18.299691185623892,
+        "model__scale_pos_weight": 1.0,
+        "model__subsample": 0.6185801650879991,
+        "select__k": 35
+      },
+      "n_candidates": 10,
+      "search_seconds": 117.6,
+      "model_path": "D:\\APEX-ML\\artifacts\\models\\xgboost.joblib",
+      "trained_at": "2026-12-20T21:30:54+00:00"
+    },
+    {
+      "model": "lightgbm",
+      "label": "LightGBM",
+      "family": "Gradient boosting",
+      "is_baseline": false,
+      "cv_roc_auc": 0.789100956266537,
+      "cv_roc_auc_std": 0.0078164167128105,
+      "cv_average_precision": 0.5633803090196641,
+      "cv_f1_at_0_5": 0.4769860662747128,
+      "cv_brier": 0.13292670375036256,
+      "train_roc_auc": 0.851630527522113,
+      "best_params": {
+        "model__class_weight": null,
+        "model__colsample_bytree": 0.5442462510259598,
+        "model__learning_rate": 0.017001754132211097,
+        "model__min_child_samples": 59,
+        "model__n_estimators": 412,
+        "model__num_leaves": 23,
+        "model__reg_lambda": 2.930394563345043,
+        "model__subsample": 0.815876852955632,
+        "model__subsample_freq": 1,
+        "select__k": "all"
+      },
+      "n_candidates": 10,
+      "search_seconds": 90.6,
+      "model_path": "D:\\APEX-ML\\artifacts\\models\\lightgbm.joblib",
+      "trained_at": "2026-12-20T21:32:24+00:00"
+    },
+    {
+      "model": "random_forest",
+      "label": "Random Forest",
+      "family": "Bagged trees",
+      "is_baseline": false,
+      "cv_roc_auc": 0.7884806870614607,
+      "cv_roc_auc_std": 0.0071484452999722855,
+      "cv_average_precision": 0.5610887000868807,
+      "cv_f1_at_0_5": 0.4748651613054552,
+      "cv_brier": 0.1331811507484964,
+      "train_roc_auc": 0.8572572601202909,
+      "best_params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__max_features": 0.2,
+        "model__min_samples_leaf": 40,
+        "model__n_estimators": 303,
+        "select__k": "all"
+      },
+      "n_candidates": 10,
+      "search_seconds": 314.3,
+      "model_path": "D:\\APEX-ML\\artifacts\\models\\random_forest.joblib",
+      "trained_at": "2026-12-20T21:28:56+00:00"
+    },
+    {
+      "model": "logistic_baseline",
+      "label": "Logistic regression",
+      "family": "Linear",
+      "is_baseline": true,
+      "cv_roc_auc": 0.769546074763244,
+      "cv_roc_auc_std": 0.007613178929569998,
+      "cv_average_precision": 0.5084392797917843,
+      "cv_f1_at_0_5": 0.5271875406124122,
+      "cv_brier": 0.18884833604477835,
+      "train_roc_auc": 0.7723951045441737,
+      "best_params": {
+        "model__C": 1.0129197956845732,
+        "model__class_weight": "balanced",
+        "select__k": 35
+      },
+      "n_candidates": 10,
+      "search_seconds": 27.2,
+      "model_path": "D:\\APEX-ML\\artifacts\\models\\logistic_baseline.joblib",
+      "trained_at": "2026-12-20T21:23:41+00:00"
+    }
+  ],
+  "selected_at": "2026-12-20T21:32:30+00:00",
+  "selection_rule": "highest mean ROC-AUC over 4-fold stratified CV; decision threshold maximises out-of-fold F1 on the training set"
+}

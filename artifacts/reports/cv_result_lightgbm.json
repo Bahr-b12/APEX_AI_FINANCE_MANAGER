@@ -1,0 +1,28 @@
+{
+  "model": "lightgbm",
+  "label": "LightGBM",
+  "family": "Gradient boosting",
+  "is_baseline": false,
+  "cv_roc_auc": 0.789100956266537,
+  "cv_roc_auc_std": 0.0078164167128105,
+  "cv_average_precision": 0.5633803090196641,
+  "cv_f1_at_0_5": 0.4769860662747128,
+  "cv_brier": 0.13292670375036256,
+  "train_roc_auc": 0.851630527522113,
+  "best_params": {
+    "model__class_weight": null,
+    "model__colsample_bytree": 0.5442462510259598,
+    "model__learning_rate": 0.017001754132211097,
+    "model__min_child_samples": 59,
+    "model__n_estimators": 412,
+    "model__num_leaves": 23,
+    "model__reg_lambda": 2.930394563345043,
+    "model__subsample": 0.815876852955632,
+    "model__subsample_freq": 1,
+    "select__k": "all"
+  },
+  "n_candidates": 10,
+  "search_seconds": 90.6,
+  "model_path": "D:\\APEX-ML\\artifacts\\models\\lightgbm.joblib",
+  "trained_at": "2026-12-20T21:32:24+00:00"
+}

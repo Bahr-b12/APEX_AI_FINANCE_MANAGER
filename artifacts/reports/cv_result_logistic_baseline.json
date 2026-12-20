@@ -1,0 +1,21 @@
+{
+  "model": "logistic_baseline",
+  "label": "Logistic regression",
+  "family": "Linear",
+  "is_baseline": true,
+  "cv_roc_auc": 0.769546074763244,
+  "cv_roc_auc_std": 0.007613178929569998,
+  "cv_average_precision": 0.5084392797917843,
+  "cv_f1_at_0_5": 0.5271875406124122,
+  "cv_brier": 0.18884833604477835,
+  "train_roc_auc": 0.7723951045441737,
+  "best_params": {
+    "model__C": 1.0129197956845732,
+    "model__class_weight": "balanced",
+    "select__k": 35
+  },
+  "n_candidates": 10,
+  "search_seconds": 27.2,
+  "model_path": "D:\\APEX-ML\\artifacts\\models\\logistic_baseline.joblib",
+  "trained_at": "2026-12-20T21:23:41+00:00"
+}

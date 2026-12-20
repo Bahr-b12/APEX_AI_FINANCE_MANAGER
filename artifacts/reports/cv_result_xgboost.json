@@ -1,0 +1,27 @@
+{
+  "model": "xgboost",
+  "label": "XGBoost",
+  "family": "Gradient boosting",
+  "is_baseline": false,
+  "cv_roc_auc": 0.7892818378195998,
+  "cv_roc_auc_std": 0.007654391775814751,
+  "cv_average_precision": 0.5629187456043145,
+  "cv_f1_at_0_5": 0.47630949438395087,
+  "cv_brier": 0.13295576886910176,
+  "train_roc_auc": 0.8135721802030302,
+  "best_params": {
+    "model__colsample_bytree": 0.6460723242676091,
+    "model__learning_rate": 0.026969628335735185,
+    "model__max_depth": 4,
+    "model__min_child_weight": 12,
+    "model__n_estimators": 254,
+    "model__reg_lambda": 18.299691185623892,
+    "model__scale_pos_weight": 1.0,
+    "model__subsample": 0.6185801650879991,
+    "select__k": 35
+  },
+  "n_candidates": 10,
+  "search_seconds": 117.6,
+  "model_path": "D:\\APEX-ML\\artifacts\\models\\xgboost.joblib",
+  "trained_at": "2026-12-20T21:30:54+00:00"
+}

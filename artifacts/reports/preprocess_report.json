@@ -1,0 +1,178 @@
+{
+  "cleaning_steps": {
+    "raw_rows": 30000,
+    "after_id_dedup": 30000,
+    "education_codes_set_missing": 345,
+    "marriage_codes_set_missing": 54,
+    "exact_duplicate_profiles_removed": 35,
+    "clean_rows": 29965,
+    "default_rate": 0.22125813449023862
+  },
+  "n_train": 23972,
+  "n_test": 5993,
+  "train_default_rate": 0.22125813449023862,
+  "test_default_rate": 0.22125813449023862,
+  "n_raw_inputs": 23,
+  "n_engineered_features": 36,
+  "n_encoded_features": 45,
+  "encoded_features": [
+    "log_credit_limit",
+    "age",
+    "log_bill_1",
+    "log_bill_2",
+    "log_bill_3",
+    "log_bill_4",
+    "log_bill_5",
+    "log_bill_6",
+    "log_pay_1",
+    "log_pay_2",
+    "log_pay_3",
+    "log_pay_4",
+    "log_pay_5",
+    "log_pay_6",
+    "util_latest",
+    "util_mean",
+    "util_max",
+    "util_trend",
+    "bill_growth",
+    "pay_ratio_latest",
+    "pay_ratio_mean",
+    "paid_to_billed",
+    "missing: pay_ratio_latest",
+    "missing: pay_ratio_mean",
+    "missing: paid_to_billed",
+    "pay_status_1",
+    "pay_status_2",
+    "pay_status_3",
+    "pay_status_4",
+    "pay_status_5",
+    "pay_status_6",
+    "months_delayed",
+    "max_delay",
+    "delay_trend",
+    "months_paid_full",
+    "months_no_use",
+    "sex = female",
+    "sex = male",
+    "education = graduate school",
+    "education = high school",
+    "education = other",
+    "education = university",
+    "marriage = married",
+    "marriage = other",
+    "marriage = single"
+  ],
+  "missing_after_engineering_pct": {
+    "pay_ratio_latest": 10.46,
+    "pay_ratio_mean": 4.62,
+    "paid_to_billed": 3.12,
+    "education": 1.2,
+    "marriage": 0.19
+  },
+  "iqr_fences": {
+    "log_credit_limit": [
+      6.1139980298948,
+      17.0941986232976
+    ],
+    "age": [
+      -11.0,
+      80.0
+    ],
+    "log_bill_1": [
+      -0.6360425169418988,
+      19.94265055258554
+    ],
+    "log_bill_2": [
+      -1.1774671141757764,
+      20.25749987718596
+    ],
+    "log_bill_3": [
+      -1.3396418284729563,
+      20.268925455000307
+    ],
+    "log_bill_4": [
+      -1.595185672760075,
+      20.288742288196357
+    ],
+    "log_bill_5": [
+      -2.547021165195291,
+      20.863157072872156
+    ],
+    "log_bill_6": [
+      -3.91137781849684,
+      21.842238289650503
+    ],
+    "log_pay_1": [
+      2.0774455350241503,
+      13.35050043836998
+    ],
+    "log_pay_2": [
+      1.4428586757100046,
+      13.82329404320058
+    ],
+    "log_pay_3": [
+      -1.3024183867098174,
+      15.699075837216535
+    ],
+    "log_pay_4": [
+      -2.146852350079749,
+      16.141922573958624
+    ],
+    "log_pay_5": [
+      -2.570907266059031,
+      16.447245948713224
+    ],
+    "log_pay_6": [
+      -5.291539626768061,
+      18.48367903557621
+    ],
+    "util_latest": [
+      -2.407555961538461,
+      3.2617938461538456
+    ],
+    "util_mean": [
+      -1.9450461891821946,
+      2.6649468814699793
+    ],
+    "util_max": [
+      -2.488313,
+      3.48587725
+    ],
+    "util_trend": [
+      -0.6677896153846155,
+      0.821462403846154
+    ],
+    "bill_growth": [
+      -0.6677896153846153,
+      0.8214624038461539
+    ],
+    "pay_ratio_latest": [
+      -2.8290740085633774,
+      3.871805506422533
+    ],
+    "pay_ratio_mean": [
+      -2.080385325077763,
+      2.8807062820681675
+    ],
+    "paid_to_billed": [
+      -1.699819480426663,
+      2.365533421740646
+    ]
+  },
+  "clipped_values_train": {
+    "log_bill_1": 460,
+    "log_bill_2": 478,
+    "log_bill_3": 484,
+    "log_bill_4": 476,
+    "log_bill_5": 412,
+    "log_bill_6": 370,
+    "log_pay_1": 4241,
+    "log_pay_2": 4323,
+    "util_latest": 9,
+    "util_mean": 4,
+    "util_max": 10,
+    "util_trend": 1049,
+    "bill_growth": 1049,
+    "paid_to_billed": 279
+  }
+}

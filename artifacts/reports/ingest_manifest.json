@@ -1,0 +1,10 @@
+{
+  "path": "D:\\APEX-ML\\data\\raw\\credit_default.csv",
+  "source": "uci_archive",
+  "source_errors": {},
+  "rows": 30000,
+  "columns": 25,
+  "default_rate": 0.2212,
+  "sha256": "f46fb0a54d44d2b4991aaf234d36065e0e17726ccf6dce5cb29cbabe85969a6d",
+  "fetched_at": "2026-12-20T21:23:10+00:00"
+}

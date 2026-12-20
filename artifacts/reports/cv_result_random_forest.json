@@ -1,0 +1,24 @@
+{
+  "model": "random_forest",
+  "label": "Random Forest",
+  "family": "Bagged trees",
+  "is_baseline": false,
+  "cv_roc_auc": 0.7884806870614607,
+  "cv_roc_auc_std": 0.0071484452999722855,
+  "cv_average_precision": 0.5610887000868807,
+  "cv_f1_at_0_5": 0.4748651613054552,
+  "cv_brier": 0.1331811507484964,
+  "train_roc_auc": 0.8572572601202909,
+  "best_params": {
+    "model__class_weight": null,
+    "model__max_depth": null,
+    "model__max_features": 0.2,
+    "model__min_samples_leaf": 40,
+    "model__n_estimators": 303,
+    "select__k": "all"
+  },
+  "n_candidates": 10,
+  "search_seconds": 314.3,
+  "model_path": "D:\\APEX-ML\\artifacts\\models\\random_forest.joblib",
+  "trained_at": "2026-12-20T21:28:56+00:00"
+}

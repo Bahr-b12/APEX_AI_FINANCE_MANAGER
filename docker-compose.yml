@@ -1,0 +1,161 @@
+# APEX ML - Dockerized Apache Airflow + credit-risk model API + React dashboard
+#
+#   postgres            Airflow metadata DB  (+ a "warehouse" DB for the local star schema)
+#   airflow-init        one-shot: migrate the metadata DB, create the admin user, fix folder ownership
+#   airflow-webserver   Airflow UI           -> http://localhost:8080   (airflow / airflow)
+#   airflow-scheduler   runs the DAG tasks (LocalExecutor: no Redis/Celery needed)
+#   api                 FastAPI: model, SHAP, warehouse, AI Analyst -> http://localhost:8000/docs
+#   dashboard           APEX ML React dashboard (nginx)            -> http://localhost:3000
+#
+# Quick start:   docker compose up -d --build      (then open http://localhost:8080)
+# Supabase:      put SUPABASE_DB_URL=postgresql://... in .env and the star schema loads there instead.
+
+x-airflow-common: &airflow-common
+  build: .
+  image: apex-ml-airflow:2.10.5
+  env_file:
+    - path: .env
+      required: false
+  environment: &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__FERNET_KEY: ''
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'false'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session'
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
+    AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: '30'
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: 'true'
+    AIRFLOW__WEBSERVER__INSTANCE_NAME: 'APEX ML'
+    PYTHONPATH: /opt/airflow/dags
+    APEX_PROJECT_ROOT: /opt/airflow
+    APEX_DATA_DIR: /opt/airflow/data
+    APEX_ARTIFACT_DIR: /opt/airflow/artifacts
+    APEX_SEARCH_ITER: ${APEX_SEARCH_ITER:-10}
+    APEX_CV_FOLDS: ${APEX_CV_FOLDS:-4}
+    # Supabase when SUPABASE_DB_URL is set in .env, otherwise the local "warehouse" database.
+    WAREHOUSE_URL: ${SUPABASE_DB_URL:-postgresql+psycopg2://airflow:airflow@postgres/warehouse}
+    WAREHOUSE_SCHEMA: ${WAREHOUSE_SCHEMA:-apex_dw}
+    MPLCONFIGDIR: /tmp/matplotlib
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./config:/opt/airflow/config
+    - ./plugins:/opt/airflow/plugins
+    - ./data:/opt/airflow/data
+    - ./artifacts:/opt/airflow/artifacts
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on: &airflow-common-depends-on
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres-db-volume:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5433:5432"   # optional: inspect the warehouse with psql/DBeaver on localhost:5433
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /opt/airflow/logs /opt/airflow/dags /opt/airflow/plugins \
+                 /opt/airflow/data/raw /opt/airflow/data/processed /opt/airflow/artifacts
+        chown -R "${AIRFLOW_UID:-50000}:0" /opt/airflow/logs /opt/airflow/data /opt/airflow/artifacts
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:-airflow}
+    user: "0:0"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  api:
+    <<: *airflow-common
+    entrypoint: ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    working_dir: /opt/airflow
+    environment:
+      <<: *airflow-common-env
+      PYTHONPATH: /opt/airflow/dags:/opt/airflow
+      AIRFLOW_API_URL: http://airflow-webserver:8080/api/v1
+      AIRFLOW_API_USER: ${_AIRFLOW_WWW_USER_USERNAME:-airflow}
+      AIRFLOW_API_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:-airflow}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./api:/opt/airflow/api:ro
+      - ./artifacts:/opt/airflow/artifacts:ro
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  dashboard:
+    build: ./frontend
+    image: apex-ml-dashboard:1.0
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: always
+
+volumes:
+  postgres-db-volume:
